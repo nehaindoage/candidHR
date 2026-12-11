@@ -19,6 +19,7 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
@@ -73,6 +74,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/industries': typeof IndustriesRouteWithChildren
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
+  '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/technology': typeof TechnologyRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/industries': typeof IndustriesRouteWithChildren
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
+  '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/technology': typeof TechnologyRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/industries': typeof IndustriesRouteWithChildren
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
+  '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/technology': typeof TechnologyRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/platform'
     | '/pricing'
+    | '/resources'
     | '/solutions'
     | '/technology'
     | '/industries/$slug'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/platform'
     | '/pricing'
+    | '/resources'
     | '/solutions'
     | '/technology'
     | '/industries/$slug'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/platform'
     | '/pricing'
+    | '/resources'
     | '/solutions'
     | '/technology'
     | '/industries/$slug'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   IndustriesRoute: typeof IndustriesRouteWithChildren
   PlatformRoute: typeof PlatformRoute
   PricingRoute: typeof PricingRoute
+  ResourcesRoute: typeof ResourcesRoute
   SolutionsRoute: typeof SolutionsRoute
   TechnologyRoute: typeof TechnologyRoute
 }
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions': {
       id: '/solutions'
       path: '/solutions'
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesRoute: IndustriesRouteWithChildren,
   PlatformRoute: PlatformRoute,
   PricingRoute: PricingRoute,
+  ResourcesRoute: ResourcesRoute,
   SolutionsRoute: SolutionsRoute,
   TechnologyRoute: TechnologyRoute,
 }

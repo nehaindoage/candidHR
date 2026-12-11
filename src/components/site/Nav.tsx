@@ -84,6 +84,7 @@ const LINKS: {
   hash?: string;
   children?: { label: string; to: any }[];
 }[] = [
+  { label: "Resources", to: "/resources" as const },
   { label: "Platform", to: "/platform" as const },
   { label: "How it works", to: "/how-it-works" as const },
   { label: "Solutions", to: "/solutions" as const },
